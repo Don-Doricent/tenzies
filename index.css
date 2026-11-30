@@ -1,0 +1,219 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  font-family: system-ui, sans-serif;
+  background: radial-gradient(
+    circle at top,
+    #243b65 0%,
+    #10182e 55%,
+    #080d1c 100%
+  );
+}
+
+#root {
+  width: min(100%, 520px);
+}
+
+main {
+  min-height: 480px;
+  width: 100%;
+  padding: 36px 28px;
+  border-radius: 24px;
+  background: #f8fafc;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+}
+
+.title {
+  margin: 0;
+  color: #151b35;
+  font-size: clamp(2.5rem, 9vw, 3.5rem);
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.instructions {
+  max-width: 390px;
+  margin: 0;
+  color: #64748b;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.dice-container {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  max-width: 380px;
+  margin: 14px 0;
+}
+
+/* Individual dice */
+
+.die {
+  width: 100%;
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 14px;
+
+  background: #ffffff;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: clamp(1.3rem, 5vw, 1.8rem);
+  font-weight: 800;
+
+  cursor: pointer;
+  box-shadow:
+    0 4px 0 #cbd5e1,
+    0 7px 12px rgba(0, 0, 0, 0.1);
+
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.die:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 8px 0 #cbd5e1,
+    0 12px 18px rgba(0, 0, 0, 0.15);
+}
+
+.die:active {
+  transform: translateY(1px);
+}
+
+/* Held dice */
+
+.die.held {
+  background: #a78bfa;
+  color: #ffffff;
+  box-shadow:
+    0 4px 0 #7c3aed,
+    0 7px 15px rgba(124, 58, 237, 0.3);
+}
+
+.die.held:hover {
+  box-shadow:
+    0 8px 0 #7c3aed,
+    0 12px 20px rgba(124, 58, 237, 0.35);
+}
+
+/* Roll / New Game button */
+
+.roll-dice {
+  min-width: 150px;
+  min-height: 54px;
+  padding: 12px 24px;
+
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+
+  cursor: pointer;
+  box-shadow: 0 5px 0 #3730a3;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.roll-dice:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 #3730a3;
+}
+
+.roll-dice:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #3730a3;
+}
+
+/* Accessibility */
+
+button:focus-visible {
+  outline: 3px solid #38bdf8;
+  outline-offset: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Mobile */
+
+@media (max-width: 420px) {
+  main {
+    padding: 28px 18px;
+    gap: 20px;
+  }
+
+  .dice-container {
+    gap: 10px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .die,
+  .roll-dice {
+    transition: none;
+  }
+
+  .die:hover,
+  .die:active,
+  .roll-dice:hover,
+  .roll-dice:active {
+    transform: none;
+  }
+}
+
+.dice-container.victory .die {
+  animation: victoryPulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes victoryPulse {
+  from {
+    transform: scale(1);
+    box-shadow: 0 0 8px #a78bfa;
+  }
+
+  to {
+    transform: scale(1.12);
+    box-shadow: 0 0 25px #8b5cf6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dice-container.victory .die {
+    animation: none;
+  }
+}
