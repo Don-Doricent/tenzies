@@ -1,19 +1,64 @@
-# Getting Started
-Install the dependencies and run the project
-```
-npm install
-npm start
-```
+# Tenzies 🎲
 
-Head over to https://vitejs.dev/ to learn more about configuring vite
-## About Scrimba
+A React dice game I built through the Scrimba Frontend Developer Career Path, then customized with my own visual styling and animations.
 
-At Scrimba our goal is to create the best possible coding school at the cost of a gym membership! 💜
-If we succeed with this, it will give anyone who wants to become a software developer a realistic shot at succeeding, regardless of where they live and the size of their wallets 🎉
-The Fullstack Developer Path aims to teach you everything you need to become a Junior Developer, or you could go further with one of our advanced courses 🚀
+[![Play Tenzies](https://img.shields.io/badge/Play_Tenzies-7C3AED?style=for-the-badge&logo=netlify&logoColor=white)](https://donstenzies.netlify.app/)
 
-- [Our courses](https://scrimba.com/courses)
-- [The Frontend Career Path](https://scrimba.com/fullstack-path-c0fullstack)
-- [Become a Scrimba Pro member](https://scrimba.com/pricing)
+## About the Game
 
-Happy Coding!
+The goal is simple: get all ten dice showing the same number.
+
+Roll the dice, hold the ones you want to keep, and keep rolling until they all match.
+
+After completing the Scrimba project, I brought it into my local development environment and gave it more of an arcade-game feel.
+
+## Features
+
+- Roll ten randomly generated dice.
+- Click a die to hold or release it.
+- Held dice keep their values between rolls.
+- Win when all ten dice are held and show the same number.
+- Victory celebration and New Game button.
+- Custom dice styling, hover effects, and animations.
+- Accessible button labels and win announcements.
+
+## Built With
+
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![CSS](https://img.shields.io/badge/CSS-1572B6?style=flat-square&logo=css&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+
+The project also uses Nano ID for unique die identifiers and React Confetti for its celebration effect.
+
+## Run Locally
+
+Clone the repository:
+
+`git clone https://github.com/Don-Doricent/tenzies.git`
+
+Enter the project directory:
+
+`cd tenzies`
+
+Install dependencies:
+
+`npm install`
+
+Start the development server:
+
+`npm run dev`
+
+Open the local URL provided by Vite.
+
+## What I Practiced
+
+This project helped reinforce React components, props, state management, mapping over arrays, event handling, conditional rendering, and `useEffect`.
+
+I also practiced moving a project from Scrimba to a local development environment, managing dependencies, using Git, and deploying an application to Netlify.
+
+## Links
+
+**[Play the Game](https://donstenzies.netlify.app/)** · **[My Portfolio](https://dondoricent.netlify.app/)**
+
+The original game was developed as part of the [Scrimba Frontend Developer Career Path](https://scrimba.com/).
